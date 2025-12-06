@@ -1,0 +1,6 @@
+.vite/deps
+.vscode
+.DS_Store
+node_modules
+fishy_react
+test

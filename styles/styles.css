@@ -1,0 +1,431 @@
+@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@200..700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@400..700&display=swap');
+
+:root {
+    --bg-abyss: linear-gradient(130deg, rgb(30, 32, 33), rgb(50, 78, 85), rgb(26, 40, 44, 0.6), rgba(29, 43, 47, 0.7), rgba(30, 30, 30, 0.8));
+    --bg-deep-blue: linear-gradient(130deg, rgb(31, 66, 75), #158f98, #1d6f69, #6a8983, rgb(31, 66, 75));
+    --dark: rgb(30, 32, 33);
+}
+
+:root[data-theme="abyss"] {
+    --bg: var(--bg-abyss);
+    --box: rgba(30, 30, 30, 0.8);
+    --box-opaque: rgba(30, 30, 30, 0.4);
+    --border: #d9d9d9;
+    --shadow: 2px 2px 15px rgba(34, 35, 35, 0.6);
+    --text: #d9d9d9;
+    --placeholder: #999999;
+    --button-secondary: whitesmoke;
+    --button-primary: #8aaeb9;
+    --text-button: var(--dark);
+}
+
+:root[data-theme="deep-blue"] {
+    --bg: var(--bg-deep-blue);
+    --box: rgba(239, 238, 238, 0.4);
+    --box-opaque: rgba(239, 238, 238, 0.2);
+    --border: whitesmoke;
+    --shadow: 2px 2px 15px rgba(87, 87, 87, 0.6);
+    --text: whitesmoke;
+    --placeholder: #666666;
+    --button-secondary: var(--dark);
+    --button-primary: #256460;
+    --text-button: whitesmoke;
+}
+
+path {
+    stroke-dasharray: 12798.7578125;
+    stroke-dashoffset: 12798.7578125;
+    animation: dash 5s ease-in-out infinite alternate;
+}
+
+#animated-fish {
+    width: 12rem;
+}
+
+@keyframes dash {
+    from {
+        stroke-dashoffset: 12798.7578125;
+    }
+
+    to {
+        stroke-dashoffset: 0;
+    }
+}
+
+@keyframes fade-in {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+* {
+    box-sizing: border-box;
+}
+
+*:focus-visible {
+    outline: 3px solid #158f98;
+}
+
+html {
+    background: #1e2021;
+}
+
+body {
+    margin: 0;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: var(--bg),
+        url("../pix/fond-marin.jpg");
+    background-blend-mode: multiply;
+    color: whitesmoke;
+    background-position: cover;
+    background-attachment: fixed;
+    font-family: -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        Roboto,
+        Helvetica,
+        Arial,
+        sans-serif,
+        "Apple Color Emoji",
+        "Segoe UI Emoji",
+        "Segoe UI Symbol";
+}
+
+main {
+    display: grid;
+    width: min(85%, 1000px);
+    grid-template-columns: 1fr;
+    grid-template-rows: repeat(2, auto);
+    gap: 1rem;
+    margin: 5dvh auto;
+}
+
+section {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+}
+
+.header {
+    width: 100%;
+    grid-template-rows: auto;
+    grid-template-areas:
+        "theme-selector theme-selector"
+        "site-name animated-fish";
+    gap: 2rem;
+
+    * {
+        min-width: 0;
+    }
+}
+
+h1 {
+    margin: 0;
+    word-break: break-word;
+    font-size: clamp(3rem, 5vw, 6rem);
+    color: transparent;
+    -webkit-text-stroke-width: 2px;
+    -webkit-text-stroke-color: var(--border);
+    background: url("../pix/ocean.jpg");
+    background-size: cover;
+    background-clip: text;
+    -webkit-background-clip: text;
+    text-transform: uppercase;
+    font-family: "Oswald", sans-serif;
+
+    span {
+        font-family: "Caveat", cursive;
+        text-transform: none;
+        color: var(--text);
+        -webkit-text-stroke-width: 0;
+        background-image: unset;
+    }
+}
+
+.theme-selector {
+    display: flex;
+    gap: 1rem;
+
+    button {
+        width: 20px;
+        height: 20px;
+        border-radius: 50%;
+        border: 1px solid var(--border);
+    }
+
+    #abyss {
+        background: var(--bg-abyss);
+    }
+
+    #deep-blue {
+        background: var(--bg-deep-blue);
+    }
+}
+
+button,
+label img {
+    transition: 0.4s;
+}
+
+.fishipedia {
+    grid-template-areas:
+        "list add-fish"
+        "output add-fish";
+    gap: 2rem;
+}
+
+label input {
+    position: absolute;
+    opacity: 0;
+}
+
+label:focus-within {
+    filter: drop-shadow(0px 0px 5px #d9d9d9);
+}
+
+.fish-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(80px, 1fr));
+    max-width: 100%;
+    gap: 1rem;
+
+    img {
+        object-fit: contain;
+        width: 100%;
+        filter: drop-shadow(2px 2px 15px rgb(34, 35, 35));
+        cursor: pointer;
+        padding: 0.5rem;
+    }
+}
+
+output {
+    display: flex;
+    gap: 2rem;
+    position: relative;
+    padding: 0.8rem 2rem;
+    background: var(--box-opaque);
+    border-radius: 1.4rem;
+    transition: 0.6s;
+    font-family: "Oswald", sans-serif;
+    justify-content: space-between;
+    align-items: center;
+    border: 1px solid rgba(217, 217, 217, 0.9);
+    visibility: hidden;
+    opacity: 0;
+
+    h2 {
+        margin: 0 0 1rem 0;
+    }
+
+    article {
+        display: flex;
+        gap: 1rem;
+        flex-wrap: wrap;
+    }
+
+    p {
+        margin: 0;
+        border-radius: 0.6rem;
+        transition: 0.4s;
+        outline: none;
+        position: relative;
+
+    }
+
+    p.editable {
+        outline-offset: 6px;
+    }
+
+    p.editable::before {
+        content: " ";
+        background: var(--box-opaque);
+        position: absolute;
+        inset: -6px;
+        border-radius: 0.8rem;
+    }
+
+    img:not(#ornament) {
+        height: auto;
+        width: 120px;
+        position: relative;
+        z-index: 1;
+        filter: drop-shadow(2px 2px 15px rgb(28, 28, 28));
+    }
+
+    svg {
+        cursor: pointer;
+        flex: 0 0 20px;
+        display: block;
+
+        &:focus {
+            outline: none;
+        }
+
+        &:focus-visible {
+            outline: 3px solid #158f98;
+        }
+    }
+
+    .result-img {
+        display: flex;
+        position: relative;
+
+        label {
+            position: absolute;
+            top: 0;
+            right: 0;
+            z-index: 1;
+        }
+    }
+}
+
+.edit-btn,
+.cancel-btn {
+    border: 0;
+    background: none;
+    padding: 0;
+    color: inherit;
+
+    svg {
+        pointer-events: none;
+    }
+}
+
+#update-btn {
+    color: var(--text);
+    background: var(--box-opaque);
+    padding: 0.3rem 1.5rem;
+    cursor: pointer;
+    border: 1px solid var(--border);
+    border-radius: 0.4rem;
+    font-weight: bold;
+}
+
+#ornament {
+    position: absolute;
+    height: 90%;
+    right: -2px;
+    bottom: -1px;
+    z-index: 0;
+    animation: fade-in 1.6s linear forwards;
+}
+
+.fade {
+    animation: fade-in 0.6s linear forwards;
+}
+
+.add-fish {
+    background: var(--box);
+    box-shadow: var(--shadow);
+    backdrop-filter: blur(1px);
+    -webkit-backdrop-filter: blur(1px);
+    border-radius: 1.8rem;
+    border: 1px solid var(--border);
+    display: grid;
+    width: 80%;
+    justify-self: end;
+    gap: 1rem;
+    grid-template-rows: 40px minmax(60px, 1fr) auto;
+    padding: 1.5rem;
+
+    * {
+        width: 100%;
+    }
+
+    & input[type="text"],
+    textarea {
+        border-radius: 0.8rem;
+        border: var(--border);
+        padding: 0.5rem 1rem;
+        background: var(--box-opaque);
+        color: var(--text);
+        font-family: inherit;
+
+        &::placeholder {
+            color: var(--placeholder);
+        }
+    }
+
+}
+
+input[type="file"]::file-selector-button,
+button[type="submit"] {
+    border-radius: 1rem;
+    border: none;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.4s;
+}
+
+input[type="file"]::file-selector-button {
+    background: var(--button-secondary);
+    padding: 0.5rem 1.5rem;
+    color: var(--text-button);
+}
+
+button[type="submit"] {
+    background: var(--button-primary);
+    padding: 0.6rem 1.5rem;
+    margin-top: 1rem;
+    color: var(--text-button);
+}
+
+@media (hover:hover) and (pointer:fine) {
+    .theme-selector button:hover {
+        transform: scale(1.1);
+        box-shadow: 0px 0px 10px #d9d9d9;
+    }
+
+    label img:hover {
+        transform: scale(1.1);
+        filter: drop-shadow(0px 0px 5px #d9d9d9);
+    }
+
+    input[type="file"]::file-selector-button:hover,
+    button[type="submit"]:hover {
+        transform: scale(1.05)
+    }
+}
+
+@media only screen and (max-width:800px) {
+    section {
+        grid-template-columns: 1fr;
+    }
+
+    .header {
+        grid-template-areas:
+            "theme-selector"
+            "animated-fish"
+            "site-name";
+        justify-items: center;
+    }
+
+    h1 {
+        text-align: center;
+    }
+
+    .fishipedia {
+        grid-template-areas:
+            "list"
+            "output"
+            "add-fish";
+    }
+
+    .add-fish {
+        justify-self: center;
+        width: 100%;
+    }
+
+    output img:not(#ornament) {
+        width: 100px;
+    }
+
+}
